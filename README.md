@@ -88,6 +88,14 @@ npm run tauri build    # produce NSIS and MSI installers in src-tauri/target/rel
 | Licence check                      | `npm run check:licenses` (npm) and `cargo deny check licenses` (Rust)                    |
 | Third-party notices                | `npm run notices`                                                                        |
 
+### Dependency updates
+
+Dependabot (`.github/dependabot.yml`) opens grouped pull requests into `dev` every Monday for npm packages,
+Rust crates and GitHub Actions (major versions arrive as separate PRs). Each update runs the full CI, including the
+licence and offline checks, so nothing with a disallowed licence or network code can slip in. Merge green update
+PRs into `dev`, then ship them to users with the next `dev` → `main` PR and release tag. PageMage itself has no
+auto-updater: users install new versions from GitHub Releases.
+
 All work happens on the `dev` branch; `dev` → `main` pull requests are reviewed by Enigma. Pushing a `v*` tag on
 `main` builds and publishes the installers to GitHub Releases.
 
