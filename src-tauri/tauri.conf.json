@@ -42,10 +42,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": [
-      "nsis",
-      "msi"
-    ],
+    "targets": ["nsis", "msi"],
     "publisher": "Enigma",
     "copyright": "Copyright © 2026 Enigma. All rights reserved.",
     "category": "Productivity",
@@ -70,6 +67,10 @@
         "installerHooks": "windows/hooks.nsh",
         "displayLanguageSelector": false
       }
+    },
+    "resources": {
+      "../LICENSE": "LICENSE.txt",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
     }
   },
   "plugins": {}

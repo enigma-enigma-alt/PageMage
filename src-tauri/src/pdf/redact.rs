@@ -904,11 +904,11 @@ fn prune_acroform_fields(doc: &mut Document) {
             .cloned()
     };
     let Some(fields) = fields else { return };
-    let keep: Vec<Object> =
-        fields
-            .into_iter()
-            .filter(|f| match f {
-                Object::Reference(id) => on_pages.contains(id)
+    let keep: Vec<Object> = fields
+        .into_iter()
+        .filter(|f| match f {
+            Object::Reference(id) => {
+                on_pages.contains(id)
                     || doc
                         .get_dictionary(*id)
                         .ok()
@@ -919,10 +919,11 @@ fn prune_acroform_fields(doc: &mut Document) {
                                 |k| matches!(k, Object::Reference(kid) if on_pages.contains(kid)),
                             )
                         })
-                        .unwrap_or(false),
-                _ => true,
-            })
-            .collect();
+                        .unwrap_or(false)
+            }
+            _ => true,
+        })
+        .collect();
     let target = match acro {
         Some(id) => doc.get_dictionary_mut(id).ok(),
         None => doc

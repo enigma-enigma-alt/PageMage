@@ -1,0 +1,31 @@
+# cargo-deny policy: only licences compatible with closed-source distribution.
+[graph]
+targets = ["x86_64-pc-windows-msvc"]
+
+[licenses]
+allow = [
+  "MIT", "MIT-0", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause",
+  "ISC", "Zlib", "0BSD", "MPL-2.0", "Unicode-3.0", "Unicode-DFS-2016", "CC0-1.0", "BSL-1.0",
+  "CDLA-Permissive-2.0", "OFL-1.1", "Ubuntu-font-1.0", "bzip2-1.0.6",
+]
+confidence-threshold = 0.9
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+deny = [
+  { crate = "reqwest", reason = "PageMage is offline: no HTTP clients" },
+  { crate = "hyper", reason = "PageMage is offline: no HTTP stack" },
+  { crate = "ureq", reason = "PageMage is offline: no HTTP clients" },
+  { crate = "tauri-plugin-updater", reason = "No auto-updater" },
+  { crate = "tauri-plugin-http", reason = "No network access" },
+]
+
+[advisories]
+ignore = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
