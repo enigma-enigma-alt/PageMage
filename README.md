@@ -1,2 +1,2 @@
 # PageMage
-PDF Editor
+File Editor
