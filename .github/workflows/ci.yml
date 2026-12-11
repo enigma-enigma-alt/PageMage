@@ -18,7 +18,21 @@ jobs:
     name: Lint, typecheck, unit + E2E tests
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch commits by id in SHA-256 repositories,
+      # so fetch the triggering ref by name instead.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
+          git checkout -q --detach origin/ci-ref
+          git log -1 --oneline
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
@@ -46,7 +60,21 @@ jobs:
       run:
         working-directory: src-tauri
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch commits by id in SHA-256 repositories,
+      # so fetch the triggering ref by name instead.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
+          git checkout -q --detach origin/ci-ref
+          git log -1 --oneline
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
@@ -64,7 +92,21 @@ jobs:
     name: Rust licences (cargo-deny)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch commits by id in SHA-256 repositories,
+      # so fetch the triggering ref by name instead.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
+          git checkout -q --detach origin/ci-ref
+          git log -1 --oneline
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
           manifest-path: src-tauri/Cargo.toml
@@ -75,7 +117,21 @@ jobs:
     needs: [frontend, rust]
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch commits by id in SHA-256 repositories,
+      # so fetch the triggering ref by name instead.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
+          git checkout -q --detach origin/ci-ref
+          git log -1 --oneline
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*

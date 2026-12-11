@@ -12,14 +12,26 @@ jobs:
   release:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      # actions/checkout cannot fetch commits by id in SHA-256 repositories,
+      # so fetch the triggering ref by name instead.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --no-tags origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
+          git checkout -q --detach origin/ci-ref
+          git log -1 --oneline
       - name: Only release tags that point at main
         shell: bash
         run: |
-          git fetch origin main
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+          git fetch -q --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor HEAD origin/main; then
             echo "Tag $GITHUB_REF_NAME is not on main; refusing to release." >&2
             exit 1
           fi
