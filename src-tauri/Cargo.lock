@@ -2667,7 +2667,7 @@ dependencies = [
  "tauri-plugin-single-instance",
  "tempfile",
  "thiserror 2.0.21",
- "windows-sys 0.59.0",
+ "windows-sys 0.101.0",
  "winreg 0.55.0",
 ]
 
