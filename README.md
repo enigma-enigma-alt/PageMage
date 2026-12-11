@@ -1,6 +1,6 @@
 # PageMage
 
-**PageMage** is a Windows desktop editor for **PDF** and **Word (DOCX)** files that works **100% offline**.
+**PageMage** is a Windows desktop **file editor** for **PDF** and **Word (DOCX)** files that works **100% offline**.
 
 > Copyright © 2026 Enigma. All rights reserved. PageMage is proprietary freeware: you may install and use the
 > official releases free of charge, but you may not sell, redistribute, modify or reuse it. See [LICENSE](LICENSE).
