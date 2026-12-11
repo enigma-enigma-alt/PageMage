@@ -20,7 +20,16 @@ export interface StyleSheet {
   defaultSize: number;
   css: (scope: string) => string;
   /** Resolved run format for a paragraph style (used by DOCX→PDF export). */
-  resolve: (styleId: string | null) => { size: number; bold: boolean; italic: boolean; color: string | null; font: string; spBefore: number; spAfter: number; align: string | null };
+  resolve: (styleId: string | null) => {
+    size: number;
+    bold: boolean;
+    italic: boolean;
+    color: string | null;
+    font: string;
+    spBefore: number;
+    spAfter: number;
+    align: string | null;
+  };
 }
 
 export function themeFonts(themeXml: string | null): { major: string; minor: string } {
@@ -88,7 +97,11 @@ export function parseStyles(stylesXml: string | null, themeXml: string | null): 
   const chain = (id: string | null): StyleInfo[] => {
     const out: StyleInfo[] = [];
     const seen = new Set<string>();
-    let cur = id ? styles.get(id) : defaultParagraphStyle ? styles.get(defaultParagraphStyle) : undefined;
+    let cur = id
+      ? styles.get(id)
+      : defaultParagraphStyle
+        ? styles.get(defaultParagraphStyle)
+        : undefined;
     while (cur && !seen.has(cur.id)) {
       seen.add(cur.id);
       out.unshift(cur);
@@ -133,9 +146,7 @@ export function parseStyles(stylesXml: string | null, themeXml: string | null): 
     rules.push(
       `${scope} .ProseMirror{font-family:${cssString(base.font)},Calibri,sans-serif;font-size:${base.size}pt;}`,
     );
-    rules.push(
-      `${scope} .ProseMirror p{margin:${base.spBefore / 20}pt 0 ${base.spAfter / 20}pt;}`,
-    );
+    rules.push(`${scope} .ProseMirror p{margin:${base.spBefore / 20}pt 0 ${base.spAfter / 20}pt;}`);
     for (const s of styles.values()) {
       if (s.type !== 'paragraph') continue;
       const r = resolve(s.id);

@@ -20,7 +20,6 @@ export async function openPdfJs(bytes: Uint8Array): Promise<PDFDocumentProxy> {
   // PDF.js transfers the buffer to its worker, so give it a copy.
   const task = pdfjs.getDocument({
     data: bytes.slice(),
-    isEvalSupported: false,
     enableXfa: false,
     // Offline: never fetch fonts/CMaps from anywhere; use built-in fallbacks.
     useSystemFonts: true,
@@ -36,6 +35,11 @@ export async function openPdfJs(bytes: Uint8Array): Promise<PDFDocumentProxy> {
     }
     throw e;
   }
+}
+
+/** Releases a document and its worker resources. */
+export function closePdfJs(doc: PDFDocumentProxy | null | undefined): Promise<void> {
+  return doc ? doc.loadingTask.destroy().catch(() => {}) : Promise.resolve();
 }
 
 export interface TextRun {
@@ -112,7 +116,8 @@ export function groupBlocks(runs: TextRun[]): TextBlock[] {
   const lines: TextRun[][] = [];
   for (const r of sorted) {
     const line = lines.find(
-      (l) => Math.abs(l[0]!.y - r.y) < r.fontSize * 0.3 && Math.abs(l[0]!.fontSize - r.fontSize) < 0.5,
+      (l) =>
+        Math.abs(l[0]!.y - r.y) < r.fontSize * 0.3 && Math.abs(l[0]!.fontSize - r.fontSize) < 0.5,
     );
     if (line) {
       const last = line[line.length - 1]!;
@@ -169,7 +174,11 @@ export function groupBlocks(runs: TextRun[]): TextBlock[] {
       lineGroup.length > 1 ? lineGroup[0]![0]!.y - lineGroup[1]![0]!.y : first.fontSize * 1.2;
     return {
       runs: all,
-      text: lineGroup.map(lineText).join(lineGroup.length > 1 ? ' ' : '\n').replace(/\s+/g, ' ').trim(),
+      text: lineGroup
+        .map(lineText)
+        .join(lineGroup.length > 1 ? ' ' : '\n')
+        .replace(/\s+/g, ' ')
+        .trim(),
       x: x0,
       baseline: first.y,
       width: x1 - x0,

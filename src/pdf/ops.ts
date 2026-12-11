@@ -99,6 +99,14 @@ export function moveOrder(n: number, from: number[], to: number): number[] {
   return [...rest.slice(0, at), ...moving, ...rest.slice(at)];
 }
 
+/** Moves pages so they sit before original page index `before` (n = end). */
+export function moveBefore(n: number, from: number[], before: number): number[] {
+  const moving = [...new Set(from)].sort((a, b) => a - b);
+  const rest = Array.from({ length: n }, (_, i) => i).filter((i) => !moving.includes(i));
+  const at = rest.filter((i) => i < before).length;
+  return [...rest.slice(0, at), ...moving, ...rest.slice(at)];
+}
+
 export async function insertBlankPage(
   bytes: Uint8Array,
   at: number,
@@ -152,7 +160,8 @@ export function parseRanges(expr: string, pageCount: number): number[][] {
     } else {
       throw new Error(`"${part}" is not a page range.`);
     }
-    if (a < 1 || b > pageCount || a > b) throw new Error(`Range "${part}" is outside 1–${pageCount}.`);
+    if (a < 1 || b > pageCount || a > b)
+      throw new Error(`Range "${part}" is outside 1–${pageCount}.`);
     groups.push(Array.from({ length: b - a + 1 }, (_, i) => a - 1 + i));
   }
   if (!groups.length) throw new Error('Enter at least one page range.');
@@ -226,12 +235,11 @@ export function guessStandardFamily(fontName: string): {
   italic: boolean;
 } {
   const n = fontName.toLowerCase();
-  const family: StandardFontName =
-    /courier|mono|consol|code/.test(n)
-      ? 'Courier'
-      : /times|serif|georgia|garamond|cambria|book|minion|roman/.test(n) && !/sans/.test(n)
-        ? 'Times'
-        : 'Helvetica';
+  const family: StandardFontName = /courier|mono|consol|code/.test(n)
+    ? 'Courier'
+    : /times|serif|georgia|garamond|cambria|book|minion|roman/.test(n) && !/sans/.test(n)
+      ? 'Times'
+      : 'Helvetica';
   return {
     family,
     bold: /bold|black|heavy|semibold|demi/.test(n),
@@ -296,7 +304,10 @@ export async function embedBestFont(
       if (bytes && bytes.length) {
         doc.registerFontkit(fontkit);
         try {
-          return { font: await doc.embedFont(bytes, { subset: true }), matched: 'unicode-fallback' };
+          return {
+            font: await doc.embedFont(bytes, { subset: true }),
+            matched: 'unicode-fallback',
+          };
         } catch {
           /* try next */
         }
@@ -347,12 +358,20 @@ export async function drawTextEdit(
   bytes: Uint8Array,
   spec: TextEditSpec,
   loadSystemFont: FontLoader | null,
-): Promise<{ bytes: Uint8Array; matched: 'system' | 'standard' | 'unicode-fallback'; lines: number }> {
+): Promise<{
+  bytes: Uint8Array;
+  matched: 'system' | 'standard' | 'unicode-fallback';
+  lines: number;
+}> {
   const doc = await loadPdf(bytes);
   const page = doc.getPage(spec.page);
   const { font, matched } = await embedBestFont(doc, spec.fontName, spec.text, loadSystemFont);
   const text = sanitizeForFont(spec.text, font);
-  const lines = wrapText(text, (t) => font.widthOfTextAtSize(t, spec.fontSize), Math.max(spec.width, 10));
+  const lines = wrapText(
+    text,
+    (t) => font.widthOfTextAtSize(t, spec.fontSize),
+    Math.max(spec.width, 10),
+  );
   const rad = (spec.angle * Math.PI) / 180;
   lines.forEach((line, i) => {
     const dy = -i * spec.lineHeight;
@@ -406,13 +425,24 @@ export async function readFormFields(bytes: Uint8Array): Promise<FormFieldInfo[]
     });
     const base = { name: f.getName(), readOnly: f.isReadOnly(), widgets, multiline: false };
     if (f instanceof PDFTextField) {
-      out.push({ ...base, kind: 'text', value: f.getText() ?? '', options: [], multiline: f.isMultiline() });
+      out.push({
+        ...base,
+        kind: 'text',
+        value: f.getText() ?? '',
+        options: [],
+        multiline: f.isMultiline(),
+      });
     } else if (f instanceof PDFCheckBox) {
       out.push({ ...base, kind: 'checkbox', value: f.isChecked(), options: [] });
     } else if (f instanceof PDFRadioGroup) {
       out.push({ ...base, kind: 'radio', value: f.getSelected() ?? '', options: f.getOptions() });
     } else if (f instanceof PDFDropdown) {
-      out.push({ ...base, kind: 'dropdown', value: f.getSelected()[0] ?? '', options: f.getOptions() });
+      out.push({
+        ...base,
+        kind: 'dropdown',
+        value: f.getSelected()[0] ?? '',
+        options: f.getOptions(),
+      });
     } else if (f instanceof PDFOptionList) {
       out.push({ ...base, kind: 'list', value: f.getSelected()[0] ?? '', options: f.getOptions() });
     } else {
@@ -457,7 +487,16 @@ export interface ExportOptions {
   loadSystemFont: FontLoader | null;
 }
 
-function drawArrowHead(page: PDFPage, x0: number, y0: number, x1: number, y1: number, w: number, color: Rgb, opacity: number) {
+function drawArrowHead(
+  page: PDFPage,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  w: number,
+  color: Rgb,
+  opacity: number,
+) {
   const ang = Math.atan2(y1 - y0, x1 - x0);
   const len = Math.max(8, w * 4);
   for (const s of [-1, 1]) {
@@ -537,7 +576,13 @@ async function drawItem(
         }
         if (s.length === 1) {
           const p = s[0]!;
-          page.drawCircle({ x: p.x, y: p.y, size: it.width / 2, color: rgb(...it.color), opacity: it.opacity });
+          page.drawCircle({
+            x: p.x,
+            y: p.y,
+            size: it.width / 2,
+            color: rgb(...it.color),
+            opacity: it.opacity,
+          });
         }
       }
       break;
@@ -578,7 +623,8 @@ async function drawItem(
           opacity: it.opacity,
           lineCap: LineCapStyle.Round,
         });
-        if (it.kind === 'arrow') drawArrowHead(page, x0, y0, x1, y1, it.width, it.stroke, it.opacity);
+        if (it.kind === 'arrow')
+          drawArrowHead(page, x0, y0, x1, y1, it.width, it.stroke, it.opacity);
       }
       break;
     }
@@ -631,7 +677,8 @@ async function drawItem(
     }
     case 'image': {
       const r = normRect(it.rect);
-      const img = it.mime === 'image/png' ? await doc.embedPng(it.data) : await doc.embedJpg(it.data);
+      const img =
+        it.mime === 'image/png' ? await doc.embedPng(it.data) : await doc.embedJpg(it.data);
       const w = r.x1 - r.x0;
       const h = r.y1 - r.y0;
       const theta = (-it.rotation * Math.PI) / 180;
@@ -641,7 +688,14 @@ async function drawItem(
       // rotates around its centre.
       const x = cx + (-w / 2) * Math.cos(theta) - (-h / 2) * Math.sin(theta);
       const y = cy + (-w / 2) * Math.sin(theta) + (-h / 2) * Math.cos(theta);
-      page.drawImage(img, { x, y, width: w, height: h, rotate: degrees(-it.rotation), opacity: it.opacity });
+      page.drawImage(img, {
+        x,
+        y,
+        width: w,
+        height: h,
+        rotate: degrees(-it.rotation),
+        opacity: it.opacity,
+      });
       break;
     }
     case 'note': {

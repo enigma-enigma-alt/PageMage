@@ -37,7 +37,11 @@ function load(): Settings {
     const raw = localStorage.getItem(KEY);
     if (!raw) return DEFAULT_SETTINGS;
     const parsed = JSON.parse(raw) as Partial<Settings>;
-    return { ...DEFAULT_SETTINGS, ...parsed, recent: Array.isArray(parsed.recent) ? parsed.recent : [] };
+    return {
+      ...DEFAULT_SETTINGS,
+      ...parsed,
+      recent: Array.isArray(parsed.recent) ? parsed.recent : [],
+    };
   } catch {
     return DEFAULT_SETTINGS;
   }

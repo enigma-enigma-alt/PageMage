@@ -1,5 +1,12 @@
 /** Editor document (ProseMirror JSON) → WordprocessingML body. */
-import { EMPTY_PARA, EMPTY_RUN, patchParagraph, patchRun, type ParaFormat, type RunFormat } from './formats';
+import {
+  EMPTY_PARA,
+  EMPTY_RUN,
+  patchParagraph,
+  patchRun,
+  type ParaFormat,
+  type RunFormat,
+} from './formats';
 import type { JSONMark, JSONNode } from './importer';
 import { dataUrlToBytes, type DocxPackage } from './package';
 import {
@@ -38,9 +45,17 @@ export function formatFromMarks(marks: JSONMark[] | undefined): RunFormat {
     strike: !!mark(marks, 'strike'),
     color: (ts.color as string | null | undefined) ? normalizeColor(ts.color as string) : null,
     size: sizePt,
-    font: (ts.fontFamily as string | null | undefined)?.replace(/["']/g, '').split(',')[0]?.trim() || null,
-    highlight: mark(marks, 'highlight') ? normalizeColor((mark(marks, 'highlight')!.attrs?.color as string) ?? '#ffff00') : null,
-    vertAlign: mark(marks, 'superscript') ? 'superscript' : mark(marks, 'subscript') ? 'subscript' : null,
+    font:
+      (ts.fontFamily as string | null | undefined)?.replace(/["']/g, '').split(',')[0]?.trim() ||
+      null,
+    highlight: mark(marks, 'highlight')
+      ? normalizeColor((mark(marks, 'highlight')!.attrs?.color as string) ?? '#ffff00')
+      : null,
+    vertAlign: mark(marks, 'superscript')
+      ? 'superscript'
+      : mark(marks, 'subscript')
+        ? 'subscript'
+        : null,
   };
 }
 
@@ -49,13 +64,15 @@ export function normalizeColor(c: string): string | null {
   if (/^#[0-9a-f]{6}$/.test(s)) return s;
   if (/^#[0-9a-f]{3}$/.test(s)) return '#' + s.slice(1).replace(/(.)/g, '$1$1');
   const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(s);
-  if (m) return '#' + [m[1], m[2], m[3]].map((v) => Number(v).toString(16).padStart(2, '0')).join('');
+  if (m)
+    return '#' + [m[1], m[2], m[3]].map((v) => Number(v).toString(16).padStart(2, '0')).join('');
   return null;
 }
 
 function paraFormat(attrs: Record<string, unknown> | undefined): ParaFormat {
   const a = attrs ?? {};
-  const n = (k: string) => (typeof a[k] === 'number' && Number.isFinite(a[k]) ? (a[k] as number) : null);
+  const n = (k: string) =>
+    typeof a[k] === 'number' && Number.isFinite(a[k]) ? (a[k] as number) : null;
   return {
     ...EMPTY_PARA,
     styleId: (a.styleId as string | null) ?? null,
@@ -112,7 +129,10 @@ export class Exporter {
       const href = String(link.attrs?.href ?? '');
       let j = i;
       let inner = '';
-      while (j < nodes.length && String(mark(nodes[j]!.marks, 'link')?.attrs?.href ?? '\0') === href) {
+      while (
+        j < nodes.length &&
+        String(mark(nodes[j]!.marks, 'link')?.attrs?.href ?? '\0') === href
+      ) {
         inner += this.inline(nodes[j]!);
         j++;
       }
@@ -269,7 +289,12 @@ export class Exporter {
         const rowspan = Number(cell.attrs?.rowspan) || 1;
         const cw = cell.attrs?.colwidth as (number | null)[] | null;
         const w = (cw ?? []).reduce<number>((s, v) => s + (v ?? 0), 0);
-        const tcPr = this.tcPr(cell, span, rowspan, w ? pxToTwips(w) : twips.slice(col, col + span).reduce((s, v) => s + v, 0));
+        const tcPr = this.tcPr(
+          cell,
+          span,
+          rowspan,
+          w ? pxToTwips(w) : twips.slice(col, col + span).reduce((s, v) => s + v, 0),
+        );
         let inner = (cell.content ?? []).map((b) => this.block(b)).join('');
         const last = cell.content?.[cell.content.length - 1];
         if (!last || last.type !== 'paragraph') inner += '<w:p/>';
@@ -278,7 +303,8 @@ export class Exporter {
           // The continuation cells inherit the starting cell's properties.
           const cont = parseFragment(tcPr);
           setOrderedChild(cont, 'vMerge', null, TCPR_ORDER);
-          for (let k = col; k < col + span; k++) carry[k] = { rows: rowspan - 1, span, tcPr: serializeXml(cont) };
+          for (let k = col; k < col + span; k++)
+            carry[k] = { rows: rowspan - 1, span, tcPr: serializeXml(cont) };
         }
         col += span;
       }
@@ -290,15 +316,31 @@ export class Exporter {
   tcPr(cell: JSONNode, span: number, rowspan: number, widthTwips: number): string {
     const el = parseFragment((cell.attrs?.tcPrXml as string | null) ?? '<w:tcPr/>');
     const d = el.ownerDocument;
-    if (widthTwips > 0) setOrderedChild(el, 'tcW', wEl(d, 'tcW', { w: widthTwips, type: 'dxa' }), TCPR_ORDER);
-    setOrderedChild(el, 'gridSpan', span > 1 ? wEl(d, 'gridSpan', { val: span }) : null, TCPR_ORDER);
-    setOrderedChild(el, 'vMerge', rowspan > 1 ? wEl(d, 'vMerge', { val: 'restart' }) : null, TCPR_ORDER);
+    if (widthTwips > 0)
+      setOrderedChild(el, 'tcW', wEl(d, 'tcW', { w: widthTwips, type: 'dxa' }), TCPR_ORDER);
+    setOrderedChild(
+      el,
+      'gridSpan',
+      span > 1 ? wEl(d, 'gridSpan', { val: span }) : null,
+      TCPR_ORDER,
+    );
+    setOrderedChild(
+      el,
+      'vMerge',
+      rowspan > 1 ? wEl(d, 'vMerge', { val: 'restart' }) : null,
+      TCPR_ORDER,
+    );
     const bg = cell.attrs?.background as string | null;
     const shd = wChild(el, 'shd');
     const curFill = shd?.getAttributeNS(NS.w, 'fill') ?? shd?.getAttribute('w:fill') ?? null;
-    const want = bg ? normalizeColor(bg)?.slice(1).toUpperCase() ?? null : null;
+    const want = bg ? (normalizeColor(bg)?.slice(1).toUpperCase() ?? null) : null;
     if ((curFill?.toUpperCase() ?? null) !== want && !(curFill === 'auto' && !want)) {
-      setOrderedChild(el, 'shd', want ? wEl(d, 'shd', { val: 'clear', color: 'auto', fill: want }) : null, TCPR_ORDER);
+      setOrderedChild(
+        el,
+        'shd',
+        want ? wEl(d, 'shd', { val: 'clear', color: 'auto', fill: want }) : null,
+        TCPR_ORDER,
+      );
     }
     return serializeXml(el);
   }

@@ -127,13 +127,17 @@ export function patchRun(original: string | null, fmt: RunFormat): string | null
     toggle('i', fmt.italic);
     toggle('iCs', fmt.italic);
   }
-  if (fmt.underline !== before.underline) set('u', fmt.underline ? wEl(doc, 'u', { val: 'single' }) : null);
+  if (fmt.underline !== before.underline)
+    set('u', fmt.underline ? wEl(doc, 'u', { val: 'single' }) : null);
   if (fmt.strike !== before.strike) {
     set('dstrike', null);
     toggle('strike', fmt.strike);
   }
   if (fmt.color !== before.color) {
-    set('color', fmt.color ? wEl(doc, 'color', { val: fmt.color.replace('#', '').toUpperCase() }) : null);
+    set(
+      'color',
+      fmt.color ? wEl(doc, 'color', { val: fmt.color.replace('#', '').toUpperCase() }) : null,
+    );
   }
   if (fmt.size !== before.size) {
     const half = fmt.size !== null ? Math.round(fmt.size * 2) : null;
@@ -143,14 +147,18 @@ export function patchRun(original: string | null, fmt: RunFormat): string | null
   if (fmt.font !== before.font) {
     set(
       'rFonts',
-      fmt.font ? wEl(doc, 'rFonts', { ascii: fmt.font, hAnsi: fmt.font, cs: fmt.font, eastAsia: fmt.font }) : null,
+      fmt.font
+        ? wEl(doc, 'rFonts', { ascii: fmt.font, hAnsi: fmt.font, cs: fmt.font, eastAsia: fmt.font })
+        : null,
     );
   }
   if (fmt.highlight !== before.highlight) {
     set('shd', null);
     if (!fmt.highlight) set('highlight', null);
     else {
-      const name = Object.entries(HIGHLIGHTS).find(([, v]) => v === fmt.highlight?.toLowerCase())?.[0];
+      const name = Object.entries(HIGHLIGHTS).find(
+        ([, v]) => v === fmt.highlight?.toLowerCase(),
+      )?.[0];
       if (name) set('highlight', wEl(doc, 'highlight', { val: name }));
       else {
         set('highlight', wEl(doc, 'highlight', { val: nearestHighlight(fmt.highlight) }));
@@ -238,7 +246,11 @@ export function patchParagraph(original: string | null, fmt: ParaFormat): string
     const map = { left: 'left', center: 'center', right: 'right', justify: 'both' } as const;
     set('jc', fmt.align ? wEl(doc, 'jc', { val: map[fmt.align] }) : null);
   }
-  if (fmt.indLeft !== before.indLeft || fmt.indRight !== before.indRight || fmt.indFirst !== before.indFirst) {
+  if (
+    fmt.indLeft !== before.indLeft ||
+    fmt.indRight !== before.indRight ||
+    fmt.indFirst !== before.indFirst
+  ) {
     const ind = wChild(el, 'ind') ?? wEl(doc, 'ind');
     const setA = (k: string, v: number | null) => {
       ind.removeAttributeNS(ind.namespaceURI, k);
@@ -252,7 +264,11 @@ export function patchParagraph(original: string | null, fmt: ParaFormat): string
     setA('firstLine', fmt.indFirst !== null && fmt.indFirst >= 0 ? fmt.indFirst : null);
     set('ind', ind.attributes.length ? ind : null);
   }
-  if (fmt.spBefore !== before.spBefore || fmt.spAfter !== before.spAfter || fmt.line !== before.line) {
+  if (
+    fmt.spBefore !== before.spBefore ||
+    fmt.spAfter !== before.spAfter ||
+    fmt.line !== before.line
+  ) {
     const sp = wChild(el, 'spacing') ?? wEl(doc, 'spacing');
     const setA = (k: string, v: number | null) => {
       sp.removeAttributeNS(sp.namespaceURI, k);

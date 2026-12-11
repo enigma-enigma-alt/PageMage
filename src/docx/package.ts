@@ -55,7 +55,9 @@ export class Rels {
   }
 
   add(type: string, target: string, external = false): string {
-    const existing = this.list.find((r) => r.type === type && r.target === target && r.external === external);
+    const existing = this.list.find(
+      (r) => r.type === type && r.target === target && r.external === external,
+    );
     if (existing) return existing.id;
     let n = this.list.length + 1;
     const ids = new Set(this.list.map((r) => r.id));
@@ -86,7 +88,10 @@ function relsPathFor(partPath: string): string {
 
 function resolveTarget(fromPart: string, target: string): string {
   if (target.startsWith('/')) return target.slice(1);
-  const base = fromPart.slice(0, fromPart.lastIndexOf('/') + 1).split('/').filter(Boolean);
+  const base = fromPart
+    .slice(0, fromPart.lastIndexOf('/') + 1)
+    .split('/')
+    .filter(Boolean);
   for (const seg of target.split('/')) {
     if (seg === '..') base.pop();
     else if (seg !== '.') base.push(seg);
@@ -162,7 +167,8 @@ export class DocxPackage {
       throw new Error('This file is not a valid DOCX document (it is not a ZIP package).');
     }
     const ctText = await zip.file('[Content_Types].xml')?.async('string');
-    if (!ctText) throw new Error('This file is not a valid DOCX document ([Content_Types].xml is missing).');
+    if (!ctText)
+      throw new Error('This file is not a valid DOCX document ([Content_Types].xml is missing).');
     const rootRels = new Rels((await zip.file('_rels/.rels')?.async('string')) ?? null);
     const main = rootRels.byType(REL.officeDocument);
     const docPath = main ? resolveTarget('', main.target) : 'word/document.xml';
@@ -174,7 +180,9 @@ export class DocxPackage {
     const rels = new Rels((await zip.file(relsPathFor(docPath))?.async('string')) ?? null);
     const partText = async (type: string) => {
       const r = rels.byType(type);
-      return r ? ((await zip.file(resolveTarget(docPath, r.target))?.async('string')) ?? null) : null;
+      return r
+        ? ((await zip.file(resolveTarget(docPath, r.target))?.async('string')) ?? null)
+        : null;
     };
     const themeRel = rels.list.find((r) => r.type.endsWith('/theme'));
     const themeXml = themeRel
@@ -303,7 +311,8 @@ export class DocxPackage {
       path = resolveTarget(this.docPath, existing.target);
     } else {
       let i = 1;
-      while (this.zip.file(`word/${kind}${i}.xml`) || this.extraFiles.has(`word/${kind}${i}.xml`)) i++;
+      while (this.zip.file(`word/${kind}${i}.xml`) || this.extraFiles.has(`word/${kind}${i}.xml`))
+        i++;
       path = `word/${kind}${i}.xml`;
       rid = this.rels.add(kind === 'header' ? REL.header : REL.footer, `${kind}${i}.xml`);
       this.ensureOverride(
@@ -319,7 +328,11 @@ export class DocxPackage {
       ref.setAttributeNS(NS.r, 'r:id', rid);
       // header/footer references come first in sectPr.
       const firstOther = children(sect).find(
-        (c) => !(c.localName === 'headerReference' || (kind === 'footer' && c.localName === 'footerReference')),
+        (c) =>
+          !(
+            c.localName === 'headerReference' ||
+            (kind === 'footer' && c.localName === 'footerReference')
+          ),
       );
       sect.insertBefore(ref, firstOther ?? null);
       this.sectPrXml = serializeXml(sect);
@@ -337,7 +350,8 @@ export class DocxPackage {
       if (a.name.startsWith('xmlns:')) declared.add(a.name.slice(6));
     }
     const need: Record<string, string> = { w: NS.w, r: NS.r, wp: NS.wp, a: NS.a, pic: NS.pic };
-    for (const [p, uri] of Object.entries(need)) if (!declared.has(p)) attrs.push(`xmlns:${p}="${uri}"`);
+    for (const [p, uri] of Object.entries(need))
+      if (!declared.has(p)) attrs.push(`xmlns:${p}="${uri}"`);
     const docXml = xmlDeclaration(
       `<${root.tagName} ${attrs.join(' ')}><w:body>${bodyXml}${this.sectPrXml ?? ''}</w:body></${root.tagName}>`,
     );
@@ -362,9 +376,13 @@ export class DocxPackage {
           'application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml',
         );
       }
-      out.file(resolveTarget(this.docPath, rel.target), xmlDeclaration(serializeXml(this.numbering.doc.documentElement)), {
-        compression: 'DEFLATE',
-      });
+      out.file(
+        resolveTarget(this.docPath, rel.target),
+        xmlDeclaration(serializeXml(this.numbering.doc.documentElement)),
+        {
+          compression: 'DEFLATE',
+        },
+      );
     }
     if (this.rels.modified || !this.zip.file(relsPathFor(this.docPath))) {
       out.file(relsPathFor(this.docPath), this.rels.serialize(), { compression: 'DEFLATE' });
@@ -374,7 +392,11 @@ export class DocxPackage {
         compression: 'DEFLATE',
       });
     }
-    return out.generateAsync({ type: 'uint8array', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    return out.generateAsync({
+      type: 'uint8array',
+      compression: 'DEFLATE',
+      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    });
   }
 }
 
@@ -485,13 +507,18 @@ function buildHeaderFooterXml(kind: 'header' | 'footer', text: string): string {
         if (!p) return '';
         return p
           .split('\t')
-          .map((seg, i) => `${i > 0 ? '<w:r><w:tab/></w:r>' : ''}${seg ? `<w:r><w:t xml:space="preserve">${escapeXml(seg)}</w:t></w:r>` : ''}`)
+          .map(
+            (seg, i) =>
+              `${i > 0 ? '<w:r><w:tab/></w:r>' : ''}${seg ? `<w:r><w:t xml:space="preserve">${escapeXml(seg)}</w:t></w:r>` : ''}`,
+          )
           .join('');
       })
       .join('');
     return `<w:p><w:pPr><w:pStyle w:val="${style}"/><w:jc w:val="center"/></w:pPr>${runs}</w:p>`;
   });
-  return xmlDeclaration(`<${tag} xmlns:w="${NS.w}" xmlns:r="${NS.r}">${paras.join('') || '<w:p/>'}</${tag}>`);
+  return xmlDeclaration(
+    `<${tag} xmlns:w="${NS.w}" xmlns:r="${NS.r}">${paras.join('') || '<w:p/>'}</${tag}>`,
+  );
 }
 
 /** Page geometry from the final section properties (twips). */
@@ -555,10 +582,19 @@ export function writePageSetup(sectPrXml: string | null, s: PageSetup): string {
   let sz = wChild(sect, 'pgSz');
   if (!sz) {
     sz = doc.createElementNS(NS.w, 'w:pgSz');
-    const after = children(sect).find((c) => !['headerReference', 'footerReference', 'footnotePr', 'endnotePr', 'type'].includes(c.localName));
+    const after = children(sect).find(
+      (c) =>
+        !['headerReference', 'footerReference', 'footnotePr', 'endnotePr', 'type'].includes(
+          c.localName,
+        ),
+    );
     sect.insertBefore(sz, after ?? null);
   }
-  setAttrs(sz, { w: s.width, h: s.height, orient: s.orientation === 'landscape' ? 'landscape' : null });
+  setAttrs(sz, {
+    w: s.width,
+    h: s.height,
+    orient: s.orientation === 'landscape' ? 'landscape' : null,
+  });
   let mar = wChild(sect, 'pgMar');
   if (!mar) {
     mar = doc.createElementNS(NS.w, 'w:pgMar');

@@ -16,10 +16,7 @@ export class Numbering {
   modified = false;
 
   constructor(xml: string | null) {
-    this.doc = parseXml(
-      xml ??
-        `<w:numbering xmlns:w="${NS.w}" xmlns:r="${NS.r}"></w:numbering>`,
-    );
+    this.doc = parseXml(xml ?? `<w:numbering xmlns:w="${NS.w}" xmlns:r="${NS.r}"></w:numbering>`);
     this.reindex();
   }
 
@@ -75,7 +72,9 @@ export class Numbering {
     for (let i = 0; i < 9; i++) {
       const lvl = wEl(this.doc, 'lvl', { ilvl: i });
       lvl.appendChild(wEl(this.doc, 'start', { val: 1 }));
-      lvl.appendChild(wEl(this.doc, 'numFmt', { val: kind === 'bullet' ? 'bullet' : fmts[i % 3]! }));
+      lvl.appendChild(
+        wEl(this.doc, 'numFmt', { val: kind === 'bullet' ? 'bullet' : fmts[i % 3]! }),
+      );
       lvl.appendChild(
         wEl(this.doc, 'lvlText', { val: kind === 'bullet' ? bullets[i % 3]! : `%${i + 1}.` }),
       );
@@ -117,8 +116,19 @@ function parseLevels(an: Element): LevelDef[] {
 }
 
 const ROMAN: [number, string][] = [
-  [1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'],
-  [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i'],
+  [1000, 'm'],
+  [900, 'cm'],
+  [500, 'd'],
+  [400, 'cd'],
+  [100, 'c'],
+  [90, 'xc'],
+  [50, 'l'],
+  [40, 'xl'],
+  [10, 'x'],
+  [9, 'ix'],
+  [5, 'v'],
+  [4, 'iv'],
+  [1, 'i'],
 ];
 
 export function formatNumber(n: number, fmt: string): string {

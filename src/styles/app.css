@@ -508,7 +508,10 @@ label.field {
   color: var(--text-2);
 }
 
-/* Form field inputs on pages */
+/* Form field inputs on pages (always light: they sit on the white page) */
+.page input.form-input,
+.page select.form-input,
+.page textarea.form-input,
 .form-input {
   position: absolute;
   border: 1px solid rgba(91, 63, 224, 0.5);
@@ -517,8 +520,18 @@ label.field {
   font-family: Helvetica, Arial, sans-serif;
   padding: 0 2px;
   border-radius: 2px;
+  height: auto;
+  color-scheme: light;
 }
 
+.page .form-input[type='checkbox'],
+.page .form-input[type='radio'] {
+  margin: 0;
+  accent-color: #5b3fe0;
+  color-scheme: light;
+}
+
+.page .form-input:focus,
 .form-input:focus {
   background: rgba(255, 255, 255, 0.9);
   outline: 2px solid var(--accent);

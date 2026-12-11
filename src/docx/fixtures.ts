@@ -68,7 +68,9 @@ export async function buildRichDocx(): Promise<Uint8Array> {
   files['word/footnotes.xml'] = xmlDeclaration(
     `<w:footnotes xmlns:w="${NS.w}"><w:footnote w:id="1"><w:p><w:r><w:t>A footnote PageMage does not edit.</w:t></w:r></w:p></w:footnote></w:footnotes>`,
   );
-  files['customXml/item1.xml'] = xmlDeclaration('<invoice xmlns="urn:example:invoice"><total>42</total></invoice>');
+  files['customXml/item1.xml'] = xmlDeclaration(
+    '<invoice xmlns="urn:example:invoice"><total>42</total></invoice>',
+  );
   files['[Content_Types].xml'] = files['[Content_Types].xml']!.replace(
     '</Types>',
     '<Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/></Types>',

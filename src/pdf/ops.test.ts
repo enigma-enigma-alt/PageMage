@@ -9,6 +9,7 @@ import {
   insertPdfPages,
   isWinAnsi,
   mergePdfs,
+  moveBefore,
   moveOrder,
   parseRanges,
   readFormFields,
@@ -28,8 +29,12 @@ async function makePdf(pages: string[], withForm = false): Promise<Uint8Array> {
   }
   if (withForm) {
     const form = doc.getForm();
-    form.createTextField('name').addToPage(doc.getPage(0), { x: 20, y: 200, width: 150, height: 20 });
-    form.createCheckBox('agree').addToPage(doc.getPage(0), { x: 20, y: 160, width: 14, height: 14 });
+    form
+      .createTextField('name')
+      .addToPage(doc.getPage(0), { x: 20, y: 200, width: 150, height: 20 });
+    form
+      .createCheckBox('agree')
+      .addToPage(doc.getPage(0), { x: 20, y: 160, width: 14, height: 14 });
   }
   return doc.save();
 }
@@ -61,6 +66,9 @@ describe('page operations', () => {
   it('computes move orders', () => {
     expect(moveOrder(5, [0], 3)).toEqual([1, 2, 3, 0, 4]);
     expect(moveOrder(5, [3, 4], 0)).toEqual([3, 4, 0, 1, 2]);
+    expect(moveBefore(5, [0], 3)).toEqual([1, 2, 0, 3, 4]);
+    expect(moveBefore(5, [4], 0)).toEqual([4, 0, 1, 2, 3]);
+    expect(moveBefore(3, [0, 1], 3)).toEqual([2, 0, 1]);
   });
 
   it('inserts, extracts, splits and merges', async () => {
@@ -99,7 +107,10 @@ describe('text helpers', () => {
       italic: false,
     });
     expect(guessStandardFamily('CourierNew').family).toBe('Courier');
-    expect(guessStandardFamily('Arial-ItalicMT')).toMatchObject({ family: 'Helvetica', italic: true });
+    expect(guessStandardFamily('Arial-ItalicMT')).toMatchObject({
+      family: 'Helvetica',
+      italic: true,
+    });
   });
 
   it('detects WinAnsi text', () => {

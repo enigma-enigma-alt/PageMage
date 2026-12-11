@@ -206,7 +206,11 @@ function PromptBody({
           }}
         />
       </label>
-      {hint ? <p className="muted" style={{ margin: 0 }}>{hint}</p> : null}
+      {hint ? (
+        <p className="muted" style={{ margin: 0 }}>
+          {hint}
+        </p>
+      ) : null}
     </Dialog>
   );
 }

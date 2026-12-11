@@ -39,7 +39,9 @@ describe('DOCX round trip', () => {
     expect(paras[0]?.attrs?.styleId).toBe('Heading1');
     expect(paras[1]?.attrs?.align).toBe('justify');
     const bold = find(doc, (n) => n.type === 'text' && n.text === 'Bold red ')[0]!;
-    expect(bold.marks?.map((m) => m.type)).toEqual(expect.arrayContaining(['bold', 'textStyle', 'runProps']));
+    expect(bold.marks?.map((m) => m.type)).toEqual(
+      expect.arrayContaining(['bold', 'textStyle', 'runProps']),
+    );
     const link = find(doc, (n) => n.text === 'a link')[0]!;
     expect(link.marks?.find((m) => m.type === 'link')?.attrs?.href).toBe('https://example.com/');
     const table = find(doc, (n) => n.type === 'table')[0]!;
@@ -63,7 +65,13 @@ describe('DOCX round trip', () => {
     const zipA = await JSZip.loadAsync(original);
     const zipB = await JSZip.loadAsync(out);
     // Parts PageMage does not edit are byte-identical.
-    for (const part of ['word/footnotes.xml', 'customXml/item1.xml', 'word/styles.xml', 'word/media/image1.png', 'word/numbering.xml']) {
+    for (const part of [
+      'word/footnotes.xml',
+      'customXml/item1.xml',
+      'word/styles.xml',
+      'word/media/image1.png',
+      'word/numbering.xml',
+    ]) {
       const a = await zipA.file(part)!.async('uint8array');
       const b = await zipB.file(part)!.async('uint8array');
       expect(b, part).toEqual(a);
@@ -95,10 +103,26 @@ describe('DOCX round trip', () => {
       doc.content!.push({
         type: 'paragraph',
         content: [
-          { type: 'text', text: 'Added & <escaped>', marks: [{ type: 'italic' }, { type: 'textStyle', attrs: { color: '#00ff00', fontSize: '14pt', fontFamily: 'Arial' } }] },
+          {
+            type: 'text',
+            text: 'Added & <escaped>',
+            marks: [
+              { type: 'italic' },
+              {
+                type: 'textStyle',
+                attrs: { color: '#00ff00', fontSize: '14pt', fontFamily: 'Arial' },
+              },
+            ],
+          },
           {
             type: 'image',
-            attrs: { src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', width: 20, height: 10, rid: null, rawXml: null },
+            attrs: {
+              src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==',
+              width: 20,
+              height: 10,
+              rid: null,
+              rawXml: null,
+            },
           },
         ],
       });
@@ -107,7 +131,9 @@ describe('DOCX round trip', () => {
     expect(t).toContain('Annual Report');
     expect(t).toContain('Added & <escaped>');
     const added = find(doc2, (n) => n.text === 'Added & <escaped>')[0]!;
-    expect(added.marks?.map((m) => m.type)).toEqual(expect.arrayContaining(['italic', 'textStyle']));
+    expect(added.marks?.map((m) => m.type)).toEqual(
+      expect.arrayContaining(['italic', 'textStyle']),
+    );
     const ts = added.marks?.find((m) => m.type === 'textStyle')?.attrs;
     expect(ts).toMatchObject({ color: '#00ff00', fontSize: '14pt', fontFamily: 'Arial' });
     const paras = find(doc2, (n) => n.type === 'paragraph');
@@ -119,8 +145,17 @@ describe('DOCX round trip', () => {
 
     const setup = readPageSetup(pkg2.sectPrXml);
     expect(setup.width).toBe(12240);
-    const changed = writePageSetup(pkg2.sectPrXml, { ...setup, orientation: 'landscape', width: 15840, height: 12240 });
-    expect(readPageSetup(changed)).toMatchObject({ orientation: 'landscape', width: 15840, marginLeft: 1080 });
+    const changed = writePageSetup(pkg2.sectPrXml, {
+      ...setup,
+      orientation: 'landscape',
+      width: 15840,
+      height: 12240,
+    });
+    expect(readPageSetup(changed)).toMatchObject({
+      orientation: 'landscape',
+      width: 15840,
+      marginLeft: 1080,
+    });
   });
 
   it('creates a valid blank document with lists and headers', async () => {

@@ -95,7 +95,10 @@ class Importer {
         if (el.localName === 'sectPr' && isBody && i === kids.length - 1) return;
         if (el.localName === 'tcPr') return;
       }
-      out.push({ type: 'opaqueBlock', attrs: { xml: serializeXml(el), label: label(el) || `[${el.localName}]` } });
+      out.push({
+        type: 'opaqueBlock',
+        attrs: { xml: serializeXml(el), label: label(el) || `[${el.localName}]` },
+      });
     });
     return out;
   }
@@ -134,7 +137,8 @@ class Importer {
               for (const r of parts) {
                 for (const c of children(r)) {
                   if (c.localName === 'instrText') instr += c.textContent ?? '';
-                  if (c.localName === 'fldChar' && wAttr(c, 'fldCharType') === 'separate') afterSep = true;
+                  if (c.localName === 'fldChar' && wAttr(c, 'fldCharType') === 'separate')
+                    afterSep = true;
                   if (c.localName === 't' && afterSep) result += c.textContent ?? '';
                 }
               }
@@ -161,12 +165,21 @@ class Importer {
             .map((a) => `${a.name}=${a.value}`)
             .join(';');
           out.push(
-            ...this.inlines(el, { type: 'link', attrs: { href, rid, anchor, extra: extra || null } }),
+            ...this.inlines(el, {
+              type: 'link',
+              attrs: { href, rid, anchor, extra: extra || null },
+            }),
           );
           break;
         }
         case 'fldSimple':
-          out.push(opaqueInline(serializeXml(el), label(el) || `{${(wAttr(el, 'instr') ?? '').trim()}}`, 'field'));
+          out.push(
+            opaqueInline(
+              serializeXml(el),
+              label(el) || `{${(wAttr(el, 'instr') ?? '').trim()}}`,
+              'field',
+            ),
+          );
           break;
         case 'bookmarkStart':
         case 'bookmarkEnd':
@@ -243,13 +256,22 @@ class Importer {
             const t = wAttr(c, 'type');
             if (t === 'page') out.push({ type: 'pageBreak' });
             else if (!t || t === 'textWrapping') out.push(withMarks({ type: 'hardBreak' }));
-            else out.push(opaqueInline(`<w:r>${rPrXml ?? ''}${serializeXml(c)}</w:r>`, '', 'break'));
+            else
+              out.push(opaqueInline(`<w:r>${rPrXml ?? ''}${serializeXml(c)}</w:r>`, '', 'break'));
             continue;
           }
           case 'drawing': {
             flush();
             const img = this.image(c, rPrXml);
-            out.push(img ? withMarks(img) : opaqueInline(`<w:r>${rPrXml ?? ''}${serializeXml(c)}</w:r>`, '[Shape]', 'drawing'));
+            out.push(
+              img
+                ? withMarks(img)
+                : opaqueInline(
+                    `<w:r>${rPrXml ?? ''}${serializeXml(c)}</w:r>`,
+                    '[Shape]',
+                    'drawing',
+                  ),
+            );
             continue;
           }
         }

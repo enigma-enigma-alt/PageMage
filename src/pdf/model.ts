@@ -178,7 +178,10 @@ export function findItem(m: PdfModel, id: string): { page: number; item: Overlay
 }
 
 /** Applies a page permutation (new index → old index) to the overlays. */
-export function remapOverlays(overlays: OverlayItem[][], order: (number | null)[]): OverlayItem[][] {
+export function remapOverlays(
+  overlays: OverlayItem[][],
+  order: (number | null)[],
+): OverlayItem[][] {
   return order.map((old) => (old === null ? [] : (overlays[old] ?? []).slice()));
 }
 
@@ -211,12 +214,20 @@ export function itemBounds(it: OverlayItem): PdfRect {
 
 /** Moves an item by (dx, dy) in PDF units. */
 export function translateItem(it: OverlayItem, dx: number, dy: number): OverlayItem {
-  const mv = (r: PdfRect): PdfRect => ({ x0: r.x0 + dx, y0: r.y0 + dy, x1: r.x1 + dx, y1: r.y1 + dy });
+  const mv = (r: PdfRect): PdfRect => ({
+    x0: r.x0 + dx,
+    y0: r.y0 + dy,
+    x1: r.x1 + dx,
+    y1: r.y1 + dy,
+  });
   switch (it.type) {
     case 'markup':
       return { ...it, rects: it.rects.map(mv) };
     case 'ink':
-      return { ...it, strokes: it.strokes.map((s) => s.map((p) => ({ x: p.x + dx, y: p.y + dy }))) };
+      return {
+        ...it,
+        strokes: it.strokes.map((s) => s.map((p) => ({ x: p.x + dx, y: p.y + dy }))),
+      };
     case 'note':
       return { ...it, at: { x: it.at.x + dx, y: it.at.y + dy } };
     default:
