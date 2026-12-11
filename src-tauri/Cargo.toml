@@ -1,0 +1,43 @@
+[package]
+name = "pagemage"
+version = "0.1.0"
+description = "PageMage — an offline PDF and DOCX editor for Windows."
+authors = ["Enigma"]
+license-file = "../LICENSE"
+publish = false
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "pagemage_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lopdf = { version = "0.38", default-features = false }
+tempfile = "3"
+aes-gcm = "0.10"
+rand = "0.8"
+base64 = "0.22"
+thiserror = "2"
+percent-encoding = "2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+flate2 = "1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+windows-sys = { version = "0.59", features = ["Win32_Security_Cryptography", "Win32_Foundation", "Win32_System_Memory"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

@@ -1,0 +1,81 @@
+PageMage — End User Licence Agreement (Proprietary Freeware)
+
+Copyright © 2026 Enigma. All rights reserved.
+
+PLEASE READ THIS AGREEMENT CAREFULLY. BY INSTALLING, COPYING OR USING
+PAGEMAGE ("THE SOFTWARE") YOU AGREE TO BE BOUND BY THESE TERMS. IF YOU DO
+NOT AGREE, DO NOT INSTALL OR USE THE SOFTWARE.
+
+1. OWNERSHIP
+   The Software, including its source code, object code, user interface,
+   artwork, logos, documentation and all copies, is owned by Enigma and is
+   protected by copyright and other intellectual property laws. The Software
+   is licensed, not sold.
+
+2. LICENCE GRANT
+   Subject to your compliance with this Agreement, Enigma grants you a
+   personal, non-exclusive, non-transferable, non-sublicensable, revocable
+   licence to download the official releases of the Software and to install
+   and use the unmodified Software, free of charge, on devices you own or
+   control.
+
+3. RESTRICTIONS
+   Except as expressly permitted in section 2, you must not, and must not
+   permit anyone else to:
+   a) sell, rent, lease, lend, sublicense, or otherwise commercially exploit
+      the Software or any part of it;
+   b) redistribute, republish, host, mirror or make the Software or any part
+      of it available to any third party, whether free of charge or not;
+   c) modify, adapt, translate, fork, or create derivative works based on the
+      Software or any part of it;
+   d) decompile, disassemble or reverse engineer the Software, except and
+      only to the extent that applicable law expressly permits this despite
+      this restriction;
+   e) remove, alter or obscure any copyright, trademark or other proprietary
+      notice in or on the Software;
+   f) copy or reuse the source code, or any portion of it, in any other
+      software or project.
+
+4. SOURCE CODE VISIBILITY
+   The Software's source repository may be publicly visible. It is published
+   for reference only. Viewing the repository, and downloading the official
+   releases for your own personal use under section 2, is permitted. Nothing
+   in the visibility of the repository, and nothing in this Agreement, grants
+   you any right to copy, modify, reuse or redistribute the source code.
+   Any rights arising solely from the terms of service of the hosting
+   platform are limited to what those terms strictly require.
+
+5. THIRD-PARTY COMPONENTS
+   The Software includes third-party components licensed under their own
+   terms, listed in THIRD_PARTY_NOTICES.md. Those terms govern those
+   components; this Agreement does not restrict rights you have under them.
+
+6. PRIVACY
+   The Software works entirely offline. It does not collect, transmit or
+   share any personal data, telemetry or usage information.
+
+7. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF
+   ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND
+   NON-INFRINGEMENT. YOU USE THE SOFTWARE AT YOUR OWN RISK. ALWAYS KEEP
+   BACKUPS OF IMPORTANT DOCUMENTS.
+
+8. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL ENIGMA BE LIABLE
+   FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY
+   DAMAGES, INCLUDING LOSS OF DATA, DOCUMENTS, PROFITS OR BUSINESS, ARISING
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THIS AGREEMENT, EVEN IF
+   ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. WHERE LIABILITY CANNOT BE
+   EXCLUDED, IT IS LIMITED TO THE AMOUNT YOU PAID FOR THE SOFTWARE (NIL).
+
+9. TERMINATION
+   This licence terminates automatically if you breach any of its terms.
+   On termination you must stop using the Software and delete all copies.
+   Sections 1, 3, 4, 7, 8 and 10 survive termination.
+
+10. GENERAL
+   If any provision of this Agreement is held unenforceable, the remaining
+   provisions remain in full force. Failure to enforce any provision is not
+   a waiver. This Agreement is the entire agreement between you and Enigma
+   regarding the Software.

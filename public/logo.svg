@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>PageMage</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B6CFF"/>
+      <stop offset="1" stop-color="#4F3BD9"/>
+    </linearGradient>
+    <linearGradient id="wand" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1E1838"/>
+      <stop offset="1" stop-color="#3A2F6B"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <!-- Page with folded corner -->
+  <path d="M70 44h80l44 44v118a10 10 0 0 1-10 10H70a10 10 0 0 1-10-10V54a10 10 0 0 1 10-10z" fill="#FFFFFF"/>
+  <path d="M150 44v34a10 10 0 0 0 10 10h34z" fill="#D9D2FF"/>
+  <!-- Text lines -->
+  <rect x="80" y="100" width="70" height="10" rx="5" fill="#B9AEF5"/>
+  <rect x="80" y="122" width="90" height="10" rx="5" fill="#B9AEF5"/>
+  <rect x="80" y="144" width="56" height="10" rx="5" fill="#B9AEF5"/>
+  <!-- Wand -->
+  <rect x="112" y="152" width="112" height="16" rx="8" transform="rotate(-45 168 160)" fill="url(#wand)"/>
+  <rect x="190" y="152" width="26" height="16" rx="8" transform="rotate(-45 168 160)" fill="#FFD66B"/>
+  <!-- Sparkles -->
+  <path d="M206 56l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#FFD66B"/>
+  <path d="M226 118l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FFFFFF"/>
+</svg>

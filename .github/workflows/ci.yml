@@ -1,0 +1,151 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Lint, typecheck, unit + E2E tests
+    runs-on: windows-latest
+    steps:
+      # actions/checkout cannot fetch commits by id in SHA-256 repositories,
+      # so fetch the triggering ref by name instead.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
+          git checkout -q --detach origin/ci-ref
+          git log -1 --oneline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - name: Offline / no-network check
+        run: npm run check:network
+      - name: npm licence check
+        run: npm run check:licenses
+      - name: E2E smoke tests (Microsoft Edge)
+        run: |
+          npm run fixtures
+          npx playwright test --reporter=line
+        env:
+          PW_CHANNEL: msedge
+
+  rust:
+    name: Rust fmt, clippy, tests
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: src-tauri
+    steps:
+      # actions/checkout cannot fetch commits by id in SHA-256 repositories,
+      # so fetch the triggering ref by name instead.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
+          git checkout -q --detach origin/ci-ref
+          git log -1 --oneline
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Frontend placeholder for tauri::generate_context!
+        shell: bash
+        run: mkdir -p ../dist && echo '<!doctype html>' > ../dist/index.html
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+
+  rust-licenses:
+    name: Rust licences (cargo-deny)
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout cannot fetch commits by id in SHA-256 repositories,
+      # so fetch the triggering ref by name instead.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
+          git checkout -q --detach origin/ci-ref
+          git log -1 --oneline
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: src-tauri/Cargo.toml
+          command: check licenses bans sources
+
+  build:
+    name: Windows installer build
+    needs: [frontend, rust]
+    runs-on: windows-latest
+    steps:
+      # actions/checkout cannot fetch commits by id in SHA-256 repositories,
+      # so fetch the triggering ref by name instead.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
+          git checkout -q --detach origin/ci-ref
+          git log -1 --oneline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npx tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PageMage-installers-${{ github.sha }}
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: error
