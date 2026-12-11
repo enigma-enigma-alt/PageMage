@@ -1,6 +1,6 @@
 # PageMage roadmap
 
-## Done (v0.1.0)
+## Done (v1.0.0)
 
 - [x] Scaffold: Tauri 2 + React + TypeScript + Vite, strict TS, ESLint, Prettier, rustfmt, clippy
 - [x] Proprietary freeware EULA, third-party notices, licence checks (npm + cargo-deny)

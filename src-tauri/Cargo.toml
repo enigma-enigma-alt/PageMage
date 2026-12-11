@@ -1,6 +1,6 @@
 [package]
 name = "pagemage"
-version = "0.1.0"
+version = "1.0.0"
 description = "PageMage — an offline PDF and DOCX editor for Windows."
 authors = ["Enigma"]
 license-file = "../LICENSE"
