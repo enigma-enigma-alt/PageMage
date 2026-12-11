@@ -1,6 +1,7 @@
 /** App chrome: tab strip, start page, palette, toasts and small dialogs. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import eula from '../../LICENSE?raw';
+import pkg from '../../package.json';
 import { Icon } from '../ui/Icon';
 import { Dialog, openDialog } from '../ui/dialogs';
 import type { RecoveryEntry } from '../platform/types';
@@ -9,7 +10,7 @@ import { allCommands, fuzzyScore, type Command } from './commands';
 import { updateSettings, useSettings, type ThemePref } from './settings';
 import { activateTab, dismissToast, useAppState } from './store';
 
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION: string = pkg.version;
 
 export function TabStrip({ onMenu }: { onMenu: () => void }) {
   const tabs = useAppState((s) => s.tabs);
