@@ -129,29 +129,29 @@ installer when it is missing).
 | whatwg-url                        | 5.0.0   | MIT                       |
 | zlibjs                            | 0.3.1   | MIT                       |
 
-## Rust crates (276)
+## Rust crates (264)
 
 | Component                    | Version          | Licence                              |
 | ---------------------------- | ---------------- | ------------------------------------ |
 | adler2                       | 2.0.1            | 0BSD OR MIT OR Apache-2.0            |
-| aead                         | 0.5.2            | MIT OR Apache-2.0                    |
-| aes                          | 0.8.4            | MIT OR Apache-2.0                    |
-| aes-gcm                      | 0.10.3           | Apache-2.0 OR MIT                    |
+| aead                         | 0.6.1            | MIT OR Apache-2.0                    |
+| aes                          | 0.9.4            | MIT OR Apache-2.0                    |
+| aes-gcm                      | 0.11.1           | Apache-2.0 OR MIT                    |
 | aho-corasick                 | 1.1.5            | Unlicense OR MIT                     |
+| alloc-no-stdlib              | 2.0.4            | BSD-3-Clause                         |
 | alloc-no-stdlib              | 3.0.0            | BSD-3-Clause                         |
+| alloc-stdlib                 | 0.2.4            | BSD-3-Clause                         |
 | alloc-stdlib                 | 0.3.0            | BSD-3-Clause                         |
 | anyhow                       | 1.0.105          | MIT OR Apache-2.0                    |
-| base64                       | 0.22.1           | MIT OR Apache-2.0                    |
 | base64                       | 0.23.1           | MIT OR Apache-2.0                    |
 | bit-set                      | 0.11.1           | Apache-2.0 OR MIT                    |
 | bit-vec                      | 0.10.2           | Apache-2.0 OR MIT                    |
 | bitflags                     | 2.13.2           | MIT OR Apache-2.0                    |
-| block-buffer                 | 0.10.4           | MIT OR Apache-2.0                    |
 | block-buffer                 | 0.12.2           | MIT OR Apache-2.0                    |
-| block-padding                | 0.3.3            | MIT OR Apache-2.0                    |
+| block-padding                | 0.4.2            | MIT OR Apache-2.0                    |
 | brotli                       | 9.1.5            | BSD-3-Clause AND MIT                 |
+| brotli-decompressor          | 5.0.3            | BSD-3-Clause/MIT                     |
 | brotli-decompressor          | 6.4.2            | BSD-3-Clause/MIT                     |
-| bytecount                    | 0.6.9            | Apache-2.0/MIT                       |
 | bytemuck                     | 1.25.2           | Zlib OR Apache-2.0 OR MIT            |
 | byteorder                    | 1.5.1            | Unlicense OR MIT                     |
 | byteorder-lite               | 0.1.0            | Unlicense OR MIT                     |
@@ -159,31 +159,31 @@ installer when it is missing).
 | camino                       | 1.2.6            | MIT OR Apache-2.0                    |
 | cargo_metadata               | 0.23.1           | MIT                                  |
 | cargo-platform               | 0.3.3            | MIT OR Apache-2.0                    |
-| cbc                          | 0.1.2            | MIT OR Apache-2.0                    |
+| cbc                          | 0.2.1            | MIT OR Apache-2.0                    |
 | cfb                          | 0.14.0           | MIT                                  |
 | cfg-if                       | 1.0.5            | MIT OR Apache-2.0                    |
-| cipher                       | 0.4.4            | MIT OR Apache-2.0                    |
+| cipher                       | 0.5.2            | MIT OR Apache-2.0                    |
+| cmov                         | 0.5.4            | Apache-2.0 OR MIT                    |
 | const-oid                    | 0.10.3           | Apache-2.0 OR MIT                    |
 | cookie                       | 0.18.3           | MIT OR Apache-2.0                    |
 | core_detect                  | 1.0.0            | MIT/Apache-2.0                       |
-| cpufeatures                  | 0.2.17           | MIT OR Apache-2.0                    |
+| cpubits                      | 0.1.1            | MIT OR Apache-2.0                    |
 | cpufeatures                  | 0.3.2            | MIT OR Apache-2.0                    |
 | crc32fast                    | 1.5.6            | MIT OR Apache-2.0                    |
 | crossbeam-channel            | 0.5.17           | MIT OR Apache-2.0                    |
 | crossbeam-utils              | 0.8.23           | MIT OR Apache-2.0                    |
-| crypto-common                | 0.1.7            | MIT OR Apache-2.0                    |
 | crypto-common                | 0.2.2            | MIT OR Apache-2.0                    |
 | cssparser                    | 0.38.0           | MPL-2.0                              |
 | cssparser-macros             | 0.7.1            | MPL-2.0                              |
 | ctor                         | 1.0.14           | Apache-2.0 OR MIT                    |
-| ctr                          | 0.9.2            | MIT OR Apache-2.0                    |
+| ctr                          | 0.10.1           | MIT OR Apache-2.0                    |
+| ctutils                      | 0.4.9            | Apache-2.0 OR MIT                    |
 | darling                      | 0.24.1           | MIT                                  |
 | darling_core                 | 0.24.1           | MIT                                  |
 | darling_macro                | 0.24.1           | MIT                                  |
 | deranged                     | 0.5.9            | MIT OR Apache-2.0                    |
 | derive_more                  | 2.1.1            | MIT                                  |
 | derive_more-impl             | 2.1.1            | MIT                                  |
-| digest                       | 0.10.7           | MIT OR Apache-2.0                    |
 | digest                       | 0.11.3           | MIT OR Apache-2.0                    |
 | dirs                         | 7.0.0            | MIT OR Apache-2.0                    |
 | dirs-sys                     | 0.5.0            | MIT OR Apache-2.0                    |
@@ -194,7 +194,7 @@ installer when it is missing).
 | dtoa-short                   | 0.3.5            | MPL-2.0                              |
 | dunce                        | 1.0.5            | CC0-1.0 OR MIT-0 OR Apache-2.0       |
 | dyn-clone                    | 1.0.20           | MIT OR Apache-2.0                    |
-| ecb                          | 0.1.2            | MIT                                  |
+| ecb                          | 0.2.1            | MIT OR Apache-2.0                    |
 | encoding_rs                  | 0.8.44           | (Apache-2.0 OR MIT) AND BSD-3-Clause |
 | equivalent                   | 1.0.3            | Apache-2.0 OR MIT                    |
 | erased-serde                 | 0.4.11           | MIT OR Apache-2.0                    |
@@ -204,11 +204,9 @@ installer when it is missing).
 | fnv                          | 1.0.7            | Apache-2.0 / MIT                     |
 | foldhash                     | 0.2.0            | Zlib                                 |
 | form_urlencoded              | 1.2.3            | MIT OR Apache-2.0                    |
-| generic-array                | 0.14.7           | MIT                                  |
-| getrandom                    | 0.2.17           | MIT OR Apache-2.0                    |
-| getrandom                    | 0.3.4            | MIT OR Apache-2.0                    |
 | getrandom                    | 0.4.4            | MIT OR Apache-2.0                    |
-| ghash                        | 0.5.1            | Apache-2.0 OR MIT                    |
+| getrandom                    | 0.3.4            | MIT OR Apache-2.0                    |
+| ghash                        | 0.6.0            | Apache-2.0 OR MIT                    |
 | glob                         | 0.3.4            | MIT OR Apache-2.0                    |
 | hashbrown                    | 0.17.2           | MIT OR Apache-2.0                    |
 | hashbrown                    | 0.12.3           | MIT OR Apache-2.0                    |
@@ -231,7 +229,7 @@ installer when it is missing).
 | indexmap                     | 2.14.2           | Apache-2.0 OR MIT                    |
 | indexmap                     | 1.9.3            | Apache-2.0 OR MIT                    |
 | infer                        | 0.22.0           | MIT                                  |
-| inout                        | 0.1.4            | MIT OR Apache-2.0                    |
+| inout                        | 0.2.6            | MIT OR Apache-2.0                    |
 | itoa                         | 1.0.19           | MIT OR Apache-2.0                    |
 | json-patch                   | 5.0.0            | MIT/Apache-2.0                       |
 | jsonptr                      | 0.8.2            | MIT OR Apache-2.0                    |
@@ -240,9 +238,9 @@ installer when it is missing).
 | litemap                      | 0.8.3            | Unicode-3.0                          |
 | lock_api                     | 0.4.14           | MIT OR Apache-2.0                    |
 | log                          | 0.4.35           | MIT OR Apache-2.0                    |
-| lopdf                        | 0.38.0           | MIT                                  |
+| lopdf                        | 0.48.0           | MIT                                  |
 | markup5ever                  | 0.40.0           | MIT OR Apache-2.0                    |
-| md-5                         | 0.10.6           | MIT OR Apache-2.0                    |
+| md-5                         | 0.11.0           | MIT OR Apache-2.0                    |
 | memchr                       | 2.8.4            | Unlicense OR MIT                     |
 | mime                         | 0.3.18           | MIT OR Apache-2.0                    |
 | miniz_oxide                  | 0.9.1            | MIT OR Zlib OR Apache-2.0            |
@@ -253,11 +251,9 @@ installer when it is missing).
 | multiversion_no_op           | 1.0.0            | Apache-2.0 OR MIT                    |
 | new_debug_unreachable        | 1.0.6            | MIT                                  |
 | nom                          | 8.0.0            | MIT                                  |
-| nom_locate                   | 5.0.0            | MIT                                  |
 | num-conv                     | 0.2.2            | MIT OR Apache-2.0                    |
 | num-traits                   | 0.2.19           | MIT OR Apache-2.0                    |
 | once_cell                    | 1.21.4           | MIT OR Apache-2.0                    |
-| opaque-debug                 | 0.3.1            | MIT OR Apache-2.0                    |
 | option-ext                   | 0.2.0            | MPL-2.0                              |
 | parking_lot                  | 0.12.5           | MIT OR Apache-2.0                    |
 | parking_lot_core             | 0.9.12           | MIT OR Apache-2.0                    |
@@ -269,7 +265,7 @@ installer when it is missing).
 | pin-project-lite             | 0.2.19           | Apache-2.0 OR MIT                    |
 | plist                        | 1.10.5           | MIT                                  |
 | png                          | 0.18.1           | MIT OR Apache-2.0                    |
-| polyval                      | 0.6.2            | Apache-2.0 OR MIT                    |
+| polyval                      | 0.7.3            | Apache-2.0 OR MIT                    |
 | potential_utf                | 0.1.6            | Unicode-3.0                          |
 | powerfmt                     | 0.2.1            | MIT OR Apache-2.0                    |
 | ppv-lite86                   | 0.2.21           | MIT OR Apache-2.0                    |
@@ -279,10 +275,8 @@ installer when it is missing).
 | quick-xml                    | 0.42.0           | MIT                                  |
 | quote                        | 1.0.47           | MIT OR Apache-2.0                    |
 | rand                         | 0.9.5            | MIT OR Apache-2.0                    |
-| rand                         | 0.8.8            | MIT OR Apache-2.0                    |
 | rand_chacha                  | 0.9.0            | MIT OR Apache-2.0                    |
-| rand_chacha                  | 0.3.1            | MIT OR Apache-2.0                    |
-| rand_core                    | 0.6.4            | MIT OR Apache-2.0                    |
+| rand_core                    | 0.10.1           | MIT OR Apache-2.0                    |
 | rand_core                    | 0.9.5            | MIT OR Apache-2.0                    |
 | rangemap                     | 1.9.0            | MIT/Apache-2.0                       |
 | raw-window-handle            | 0.6.2            | MIT OR Apache-2.0 OR Zlib            |
@@ -310,7 +304,6 @@ installer when it is missing).
 | serialize-to-javascript      | 0.1.2            | MIT OR Apache-2.0                    |
 | serialize-to-javascript-impl | 0.1.2            | MIT OR Apache-2.0                    |
 | servo_arc                    | 0.5.0            | MIT OR Apache-2.0                    |
-| sha2                         | 0.10.9           | MIT OR Apache-2.0                    |
 | sha2                         | 0.11.3           | MIT OR Apache-2.0                    |
 | simd-adler32                 | 0.3.10           | MIT                                  |
 | simdutf8                     | 0.1.5            | MIT OR Apache-2.0                    |
@@ -322,7 +315,6 @@ installer when it is missing).
 | string_cache                 | 0.11.0           | MIT OR Apache-2.0                    |
 | stringprep                   | 0.1.5            | MIT/Apache-2.0                       |
 | strsim                       | 0.11.1           | MIT                                  |
-| subtle                       | 2.6.1            | BSD-3-Clause                         |
 | syn                          | 3.0.10           | MIT OR Apache-2.0                    |
 | syn                          | 2.0.119          | MIT OR Apache-2.0                    |
 | synstructure                 | 0.14.0           | MIT                                  |
@@ -353,7 +345,6 @@ installer when it is missing).
 | tracing                      | 0.1.44           | MIT                                  |
 | tracing-attributes           | 0.1.31           | MIT                                  |
 | tracing-core                 | 0.1.36           | MIT                                  |
-| ttf-parser                   | 0.25.1           | MIT OR Apache-2.0                    |
 | typeid                       | 1.0.3            | MIT OR Apache-2.0                    |
 | typenum                      | 1.20.1           | MIT OR Apache-2.0                    |
 | unicode-bidi                 | 0.3.18           | MIT OR Apache-2.0                    |
@@ -361,7 +352,7 @@ installer when it is missing).
 | unicode-normalization        | 0.1.26           | (MIT OR Apache-2.0) AND Unicode-3.0  |
 | unicode-properties           | 0.1.5            | (MIT OR Apache-2.0) AND Unicode-3.0  |
 | unicode-segmentation         | 1.14.0           | MIT OR Apache-2.0                    |
-| universal-hash               | 0.5.1            | MIT OR Apache-2.0                    |
+| universal-hash               | 0.6.1            | MIT OR Apache-2.0                    |
 | url                          | 2.5.9            | MIT OR Apache-2.0                    |
 | urlpattern                   | 0.6.0            | MIT                                  |
 | utf_types                    | 1.0.0            | Apache-2.0 OR MIT                    |
@@ -373,11 +364,10 @@ installer when it is missing).
 | webview2-com                 | 0.39.1           | MIT                                  |
 | webview2-com-macros          | 0.8.1            | MIT                                  |
 | webview2-com-sys             | 0.39.1           | MIT                                  |
-| weezl                        | 0.1.12           | MIT OR Apache-2.0                    |
+| weezl                        | 0.2.1            | MIT OR Apache-2.0                    |
 | winapi-util                  | 0.1.11           | Unlicense OR MIT                     |
 | window-vibrancy              | 0.8.1            | Apache-2.0 OR MIT                    |
 | windows                      | 0.62.2           | MIT OR Apache-2.0                    |
-| windows_x86_64_msvc          | 0.52.6           | MIT OR Apache-2.0                    |
 | windows-collections          | 0.3.2            | MIT OR Apache-2.0                    |
 | windows-core                 | 0.62.2           | MIT OR Apache-2.0                    |
 | windows-future               | 0.3.2            | MIT OR Apache-2.0                    |
@@ -390,12 +380,10 @@ installer when it is missing).
 | windows-strings              | 0.5.1            | MIT OR Apache-2.0                    |
 | windows-sys                  | 0.101.0          | MIT OR Apache-2.0                    |
 | windows-sys                  | 0.61.2           | MIT OR Apache-2.0                    |
-| windows-sys                  | 0.59.0           | MIT OR Apache-2.0                    |
-| windows-targets              | 0.52.6           | MIT OR Apache-2.0                    |
 | windows-threading            | 0.2.1            | MIT OR Apache-2.0                    |
 | windows-version              | 0.1.7            | MIT OR Apache-2.0                    |
 | winnow                       | 1.0.5            | MIT                                  |
-| winreg                       | 0.55.0           | MIT                                  |
+| winreg                       | 0.56.0           | MIT                                  |
 | writeable                    | 0.6.4            | Unicode-3.0                          |
 | wry                          | 0.58.2           | Apache-2.0 OR MIT                    |
 | yoke                         | 0.8.4            | Unicode-3.0                          |
