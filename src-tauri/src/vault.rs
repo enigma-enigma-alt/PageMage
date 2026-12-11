@@ -49,7 +49,7 @@ impl Vault {
             return Ok(k);
         }
         let mut k = [0u8; 32];
-        rand::thread_rng().fill_bytes(&mut k);
+        rand::rng().fill_bytes(&mut k);
         write_atomic(&kp, &protect(&k)?)?;
         Ok(k)
     }
@@ -74,9 +74,9 @@ impl Vault {
 pub fn encrypt(key: &[u8; 32], plain: &[u8]) -> AppResult<Vec<u8>> {
     let cipher = Aes256Gcm::new_from_slice(key).map_err(|e| AppError::Crypto(e.to_string()))?;
     let mut nonce = [0u8; 12];
-    rand::thread_rng().fill_bytes(&mut nonce);
+    rand::rng().fill_bytes(&mut nonce);
     let ct = cipher
-        .encrypt(Nonce::from_slice(&nonce), plain)
+        .encrypt(&Nonce::from(nonce), plain)
         .map_err(|e| AppError::Crypto(e.to_string()))?;
     let mut out = Vec::with_capacity(4 + 12 + ct.len());
     out.extend_from_slice(MAGIC);
@@ -92,8 +92,11 @@ pub fn decrypt(key: &[u8; 32], blob: &[u8]) -> AppResult<String> {
         ));
     }
     let cipher = Aes256Gcm::new_from_slice(key).map_err(|e| AppError::Crypto(e.to_string()))?;
+    let nonce: [u8; 12] = blob[4..16]
+        .try_into()
+        .map_err(|_| AppError::Crypto("signature library is damaged".into()))?;
     let plain = cipher
-        .decrypt(Nonce::from_slice(&blob[4..16]), &blob[16..])
+        .decrypt(&Nonce::from(nonce), &blob[16..])
         .map_err(|_| AppError::Crypto("signature library could not be decrypted".into()))?;
     String::from_utf8(plain).map_err(|e| AppError::Crypto(e.to_string()))
 }

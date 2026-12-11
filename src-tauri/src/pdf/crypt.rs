@@ -84,7 +84,7 @@ pub fn encrypt(bytes: &[u8], password: &str) -> AppResult<Vec<u8>> {
         ));
     }
     let mut key = [0u8; 32];
-    rand::thread_rng().fill_bytes(&mut key);
+    rand::rng().fill_bytes(&mut key);
     let filter: Arc<dyn CryptFilter> = Arc::new(Aes256CryptFilter);
     let version = EncryptionVersion::V5 {
         encrypt_metadata: true,

@@ -239,7 +239,9 @@ impl<'a> Ctx<'a> {
                 pending_shift += adv;
             } else {
                 if pending_shift != 0.0 {
-                    out.push(Object::Real(-pending_shift * 1000.0 / (size * th)));
+                    out.push(Object::Real(f64::from(
+                        -pending_shift * 1000.0 / (size * th),
+                    )));
                     pending_shift = 0.0;
                 }
                 kept.push(code);
@@ -248,7 +250,9 @@ impl<'a> Ctx<'a> {
         }
         flush_kept(&mut kept, out);
         if pending_shift != 0.0 && size.abs() > 1e-6 && th.abs() > 1e-6 {
-            out.push(Object::Real(-pending_shift * 1000.0 / (size * th)));
+            out.push(Object::Real(f64::from(
+                -pending_shift * 1000.0 / (size * th),
+            )));
         }
         removed_any
     }
@@ -760,7 +764,7 @@ pub fn apply(
                 region.page
             )));
         };
-        let content = doc.get_page_content(page_id).unwrap_or_default();
+        let content = doc.get_page_content(page_id);
         let ops = Content::decode(&content)
             .map_err(|e| AppError::Pdf(e.to_string()))?
             .operations;

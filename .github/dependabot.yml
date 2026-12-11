@@ -19,6 +19,11 @@ updates:
       prefix-development: 'chore(deps-dev)'
     labels: [dependencies]
     versioning-strategy: increase
+    ignore:
+      # TypeScript 7 (the native compiler) is not yet supported by the lint
+      # and type tooling. Remove this once typescript-eslint supports it.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       tauri:
         patterns: ['@tauri-apps/*']
