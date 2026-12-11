@@ -35,7 +35,7 @@ jobs:
             echo "Tag $GITHUB_REF_NAME is not on main; refusing to release." >&2
             exit 1
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
@@ -48,7 +48,7 @@ jobs:
       - run: npm run check:network
       - run: npx tauri build
       - name: Publish GitHub release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: PageMage ${{ github.ref_name }}
           body: |

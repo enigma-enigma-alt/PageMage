@@ -33,7 +33,7 @@ jobs:
           git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
           git checkout -q --detach origin/ci-ref
           git log -1 --oneline
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
@@ -132,7 +132,7 @@ jobs:
           git fetch -q --no-tags --depth=1 origin "+${{ github.ref }}:refs/remotes/origin/ci-ref"
           git checkout -q --detach origin/ci-ref
           git log -1 --oneline
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
@@ -142,7 +142,7 @@ jobs:
           workspaces: src-tauri
       - run: npm ci
       - run: npx tauri build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: PageMage-installers-${{ github.sha }}
           path: |
