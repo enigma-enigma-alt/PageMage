@@ -32,7 +32,7 @@ image = { version = "0.25", default-features = false, features = ["jpeg", "png"]
 flate2 = "1"
 
 [target.'cfg(windows)'.dependencies]
-winreg = "0.55"
+winreg = "0.56"
 windows-sys = { version = "0.59", features = ["Win32_Security_Cryptography", "Win32_Foundation", "Win32_System_Memory"] }
 
 [profile.release]
